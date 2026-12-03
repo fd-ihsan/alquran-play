@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9ccc3c">
+<title>Al Qur'an Play</title>
+<style>
+@font-face{font-family:"AmiriQuran";src:url(fonts/AmiriQuran.ttf),url(fonts/AmiriQuran.woff2)}
+:root{--green:#8fc31f;--green-d:#6b9a12;--ink:#1f2a44;--gold:#f5b50a;
+  --arab:"AmiriQuran","Amiri Quran","Scheherazade New","Noto Naskh Arabic","Traditional Arabic","Geeza Pro",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#a9d3f5,#dff0fb 55%,#eaf6d3);background-attachment:fixed;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+#app{max-width:480px;margin:0 auto;min-height:100%;padding:calc(14px + env(safe-area-inset-top)) 12px 40px}
+h2,h3{margin:0}
+.logo{font-weight:900;font-size:38px;text-align:center;color:#ffd21f;letter-spacing:-1px;margin:14px 0 4px;text-shadow:0 3px 0 #c98a00,-2px -2px 0 #1f2a44,2px -2px 0 #1f2a44,-2px 2px 0 #1f2a44,2px 2px 0 #1f2a44}
+.tag{display:block;width:max-content;margin:0 auto 16px;background:#e0382f;color:#fff;font-weight:800;font-size:13px;padding:3px 14px;border-radius:99px;transform:rotate(-2deg)}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+label.l{font-weight:800;font-size:13px;display:block;margin:12px 0 6px}
+input[type=text]{width:100%;font:inherit;font-weight:700;padding:12px 14px;border:2px solid #d6dde8;border-radius:14px;outline:0;-webkit-user-select:text;user-select:text}
+input:focus{border-color:var(--green)}
+.btn{display:block;width:100%;font:inherit;font-weight:900;font-size:18px;color:#fff;background:var(--green);border:0;border-bottom:5px solid var(--green-d);border-radius:16px;padding:11px;cursor:pointer;margin-top:14px}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}
+.btn.sec{background:#9db4ff;border-bottom-color:#6f88dd;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dot{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6dde8;cursor:pointer}
+.dot.on{box-shadow:0 0 0 3px var(--ink)}
+.chip{padding:6px 10px;border-radius:12px;border:2px solid #d6dde8;background:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--ink);background:#fff7d6}
+.bot{position:relative;width:74px;height:62px;border-radius:18px;margin:26px auto 4px;background:var(--c,#3b82f6);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.bot:before,.bot:after{content:"";position:absolute;top:22px;width:11px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 -5px 0 #1f2a44}
+.bot:before{left:17px}.bot:after{right:17px}
+.bot .hatE{position:absolute;top:-26px;left:0;right:0;text-align:center;font-size:30px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.grow{flex:1;min-width:0}
+.pill{background:#fff;border-radius:99px;padding:6px 12px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.08);white-space:nowrap}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.1);flex:none}
+.surah{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:9px 14px;margin-bottom:8px;cursor:pointer;border:0;width:100%;font:inherit;text-align:left;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.surah .no{width:38px;height:38px;border-radius:12px;background:#eef6d8;font-weight:900;display:grid;place-items:center;flex:none}
+.surah .nm{flex:1;font-weight:800}.surah .nm small{display:block;color:#68758f;font-weight:700}
+.surah .ar{font-family:var(--arab);font-size:22px}
+.seg{display:flex;background:#e7eefc;border-radius:14px;padding:4px;margin:10px 0}
+.seg button{flex:1;border:0;background:none;font:inherit;font-weight:800;padding:8px 4px;border-radius:11px;cursor:pointer;font-size:13px;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lvl{aspect-ratio:1;border-radius:16px;border:0;font:inherit;font-weight:900;font-size:26px;background:#f1f3f7;color:#9aa4b8;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lvl.open{background:#fff;color:var(--ink)}
+.lvl.new{background:#ff9a1f;color:#fff}
+.stars{letter-spacing:1px;font-size:13px;color:#d9dfe9}.stars i{font-style:normal}.stars i.on{color:var(--gold)}
+.muted{color:#68758f;font-size:12px;font-weight:700}
+.err{background:#fff0f0;color:#a02020;border-radius:12px;padding:12px;font-size:13px;font-weight:700;margin:10px 0;line-height:1.5}
+.upd{background:#fff3c4;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px}
+.upd button{margin-left:auto;border:0;background:var(--green);color:#fff;font:inherit;font-weight:900;border-radius:10px;padding:8px 12px;cursor:pointer}
+.credit{font-size:13px;line-height:1.6;white-space:pre-wrap;-webkit-user-select:text;user-select:text;direction:ltr;text-align:left}
+/* game */
+.bars{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 0;margin-bottom:4px;background:linear-gradient(#a9d3f5ee,#a9d3f5cc)}
+.hearts{letter-spacing:1px;font-size:14px;white-space:nowrap}
+.prog{flex:1;height:10px;background:#e1e7f0;border-radius:99px;overflow:hidden}
+.prog>div{height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.gamepad{padding-bottom:200px}
+.title{background:var(--green);color:#fff;text-align:center;border-radius:12px 12px 4px 4px;font-weight:900;font-size:24px;padding:4px;font-family:var(--arab)}
+.page{background:#fffdf3;border:2px solid #ead9a6;border-radius:6px 6px 14px 14px;padding:12px 12px 14px;direction:rtl;font-family:var(--arab);font-size:28px;line-height:2.4;text-align:justify;min-height:200px;color:#111}
+.bsm{text-align:center;font-size:27px;margin-bottom:2px}
+.w{display:inline-block;padding:0 4px;border-radius:8px;margin:0 1px}
+.w.ghost{opacity:.14}
+.w.blank{color:transparent;border-bottom:2px dotted #c9b98a}
+.w.cur{background:#ffe27a;box-shadow:0 0 0 2px #f5b50a inset}
+.w.cur.ghost{opacity:1;color:rgba(17,17,17,.22)}
+.w.cur.blank{color:transparent}
+.w.pop{animation:pop .35s}
+.deco{display:inline-block;padding:0 2px;color:#3a8f4b}
+.vend{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:1.5px solid #3a8f4b;border-radius:50%;font-size:.55em;line-height:1;color:#3a8f4b;margin:0 3px;vertical-align:middle;font-family:system-ui,sans-serif;direction:ltr}
+.tray{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-radius:18px 18px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.12);z-index:6}
+.tray .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#a77608;margin-bottom:8px}
+.hint{border:0;background:#fff3c4;border-radius:99px;padding:4px 10px;font:inherit;font-weight:900;cursor:pointer}
+.hint[disabled]{opacity:.4}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:rtl}
+.opt{font-size:26px;line-height:1.6;background:#fff;border:2px solid #f0d3cc;border-bottom-width:5px;border-radius:14px;padding:4px 2px;cursor:pointer;color:#7a2d22;font-family:var(--arab);min-height:56px}
+.opt:active{transform:translateY(2px)}
+.opt.bad{background:#ffd8d8;border-color:#ef4444;opacity:.3}
+.opt.hintOn{background:#d9f7c5;border-color:#7cc242;animation:pulse .7s infinite alternate}
+.toast{position:fixed;left:0;right:0;top:34%;text-align:center;font-weight:900;font-size:54px;color:#ff9a1f;pointer-events:none;text-shadow:0 3px 0 #fff,0 0 12px #fff;animation:rise 1s forwards;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(20,30,50,.45);display:grid;place-items:center;padding:20px;z-index:30}
+.modal .card{width:100%;max-width:340px;text-align:center}
+.big{font-size:44px;letter-spacing:4px;color:var(--gold)}
+@keyframes pop{50%{transform:scale(1.25)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+@keyframes rise{0%{transform:scale(.5);opacity:0}25%{transform:scale(1.1);opacity:1}100%{transform:translateY(-60px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ===== Konfigurasi ===== */
+const REPO = "fd-ihsan/alquran-play";   // alamat rilis GitHub untuk cek update
+const COLORS = ["#3b82f6","#ec4899","#22c55e","#f97316","#8b5cf6","#14b8a6","#ef4444","#eab308"];
+const HATS = [["","Tanpa"],["🧢","Kopiah"],["🎩","Topi"],["👒","Caping"],["🤠","Koboi"],["👑","Mahkota"]];
+const MAX_HEARTS = 5, MAX_HINTS = 3, OPTIONS = 5, WORDS_PER_LEVEL = 12;
+
+/* ===== Penyimpanan ===== */
+let S = { name:"", color:COLORS[0], hat:"", mode:1, progress:{} };
+try { Object.assign(S, JSON.parse(localStorage.getItem("aqp3_state") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("aqp3_state", JSON.stringify(S)); } catch (e) {} };
+
+/* ===== Util ===== */
+const app = document.getElementById("app");
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip = s => s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]/g,"").replace(/[ٱأإآ]/g,"ا");
+const arDigits = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const starsHtml = n => `<span class="stars">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}">★</i>`).join("")}</span>`;
+const botHtml = () => `<div class="bot" style="--c:${S.color}"><div class="hatE">${S.hat}</div></div>`;
+const hasLetter = t => /[ء-يٱ-ۓۺ-ۿ]/.test(t);   // token tanpa huruf = tanda (waqaf, sajdah, dll.)
+
+/* tombol Back Android */
+let goBack = null;
+function plug(n) { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n]; }
+(function(){ const A = plug("App"); if (A && A.addListener) A.addListener("backButton", () => { if (goBack) goBack(); else A.exitApp(); }); })();
+function openUrl(u) { const B = plug("Browser"); if (B && B.open) B.open({ url:u }); else window.open(u, "_blank"); }
+
+/* ===== Data ===== */
+let DATA = null, ALL_POOL = [], APP_VERSION = "dev";
+async function loadAll() {
+  try { const v = await (await fetch("version.json")).json(); APP_VERSION = v.version || "dev"; } catch (e) {}
+  const r = await fetch("data/juz30.json");
+  if (!r.ok) throw new Error("data/juz30.json tidak ditemukan");
+  DATA = await r.json();
+  const seen = new Set();
+  for (const s of DATA.surahs) {
+    s.vs = s.verses.map((txt, i) => ({ n:i+1, words: txt.split(/\s+/).filter(Boolean).map(t => ({ t, deco: !hasLetter(t) })) }));
+    s.pool = s.vs.flatMap(v => v.words.filter(w => !w.deco).map(w => w.t));
+    for (const w of s.pool) { const k = strip(w); if (!seen.has(k)) { seen.add(k); ALL_POOL.push(w); } }
+  }
+}
+const getP = (n,i) => (S.progress[n] && S.progress[n][i]) || {1:0,2:0};
+function setStars(n,i,mode,st){ S.progress[n] = S.progress[n] || {}; const p = getP(n,i); p[mode] = Math.max(p[mode]||0, st); S.progress[n][i] = p; save(); }
+const unlocked = (n,i) => i === 0 || (() => { const p = getP(n,i-1); return p[1] > 0 || p[2] > 0; })();
+const surahStars = n => Object.values(S.progress[n] || {}).reduce((a,p) => a + Math.max(p[1]||0, p[2]||0), 0);
+function makeLevels(vs) {
+  const L = []; let cur = [], cnt = 0;
+  for (const v of vs) { cur.push(v); cnt += v.words.filter(w => !w.deco).length; if (cnt >= WORDS_PER_LEVEL) { L.push(cur); cur = []; cnt = 0; } }
+  if (cur.length) { if (L.length && cnt < 6) L[L.length-1].push(...cur); else L.push(cur); }
+  return L;
+}
+function distractors(target, pool, k) {
+  const t = strip(target), seen = new Set([t]);
+  const score = w => { const s = strip(w); let p=0; while (p<s.length&&p<t.length&&s[p]===t[p]) p++; let q=0; while (q<s.length&&q<t.length&&s[s.length-1-q]===t[t.length-1-q]) q++; return p*2+q-Math.abs(s.length-t.length)+Math.random()*2; };
+  const rank = list => { const out = []; for (const w of list) { const s = strip(w); if (seen.has(s)) continue; seen.add(s); out.push({ w, sc:score(w) }); } return out.sort((a,b)=>b.sc-a.sc).map(c=>c.w); };
+  let res = shuffle(rank(pool).slice(0, k+3)).slice(0, k);
+  if (res.length < k) res = res.concat(shuffle(rank(ALL_POOL).slice(0, k+3)).slice(0, k - res.length));
+  return res;
+}
+
+/* ===== Update ===== */
+const vNum = v => String(v).replace(/^v/,"").split(".").map(x => parseInt(x,10)||0);
+const newer = (a,b) => { const x=vNum(a), y=vNum(b); for (let i=0;i<3;i++) { if ((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+async function checkUpdate(force) {
+  if (APP_VERSION === "dev") return null;
+  let c = null; try { c = JSON.parse(localStorage.getItem("aqp3_upd") || "null"); } catch (e) {}
+  if (!force && c && Date.now() - c.t < 6*3600*1000) return c;
+  try {
+    const j = await (await fetch(`https://api.github.com/repos/${REPO}/releases/latest`)).json();
+    const a = (j.assets || []).find(x => /\.apk$/i.test(x.name));
+    c = { t:Date.now(), v:String(j.tag_name || "").replace(/^v/,""), url: a ? a.browser_download_url : j.html_url };
+    localStorage.setItem("aqp3_upd", JSON.stringify(c));
+    return c;
+  } catch (e) { return c; }
+}
+
+/* ===== Layar: profil ===== */
+function screenWelcome(isFirst) {
+  goBack = isFirst ? null : screenHome;
+  app.innerHTML = `
+    <div class="logo">Al Qur'an Play</div><span class="tag">Benerin ayat yang suka ketuker</span>
+    <div class="card">${botHtml()}
+      <label class="l">Siapa namamu?</label>
+      <input id="nm" type="text" maxlength="20" placeholder="Tulis namamu" value="${esc(S.name)}">
+      <label class="l">Warna bot</label>
+      <div class="row" id="cols">${COLORS.map(c=>`<div class="dot ${c===S.color?"on":""}" data-c="${c}" style="background:${c}"></div>`).join("")}</div>
+      <label class="l">Topi</label>
+      <div class="row" id="hats">${HATS.map(h=>`<button class="chip ${h[0]===S.hat?"on":""}" data-h="${h[0]}">${h[0]} ${h[1]}</button>`).join("")}</div>
+      <button class="btn" id="go">${isFirst ? "Mulai ›" : "Simpan"}</button>
+    </div>`;
+  const keep = () => { S.name = $("#nm").value.trim(); };
+  $("#cols").onclick = e => { const c = e.target.dataset.c; if (c) { keep(); S.color = c; save(); screenWelcome(isFirst); } };
+  $("#hats").onclick = e => { const b = e.target.closest(".chip"); if (b) { keep(); S.hat = b.dataset.h; save(); screenWelcome(isFirst); } };
+  $("#go").onclick = () => { keep(); S.name = S.name || "Sahabat"; save(); screenHome(); };
+}
+
+/* ===== Layar: Tentang & kredit ===== */
+function screenAbout() {
+  goBack = screenHome;
+  app.innerHTML = `
+    <div class="top"><button class="iconbtn" id="bk">←</button><div class="grow"><h2>Tentang</h2><div class="muted">Versi ${esc(APP_VERSION)}</div></div></div>
+    <div class="card">
+      <h3>Al Qur'an Play</h3>
+      <p class="muted" style="line-height:1.6">Aplikasi murojaah Juz 30 dalam bentuk permainan.</p>
+      <button class="btn sec" id="cu">Cek pembaruan</button><div class="muted" id="cum" style="margin-top:8px"></div>
+      <h3 style="margin-top:18px">Kredit</h3>
+      <p class="muted" style="line-height:1.6">Font Arab: Amiri Quran, SIL Open Font License 1.1 (The Amiri Project Authors).</p>
+      <div class="credit">${esc(DATA.credit || "Teks Al-Qur'an: Tanzil Project (tanzil.net), CC BY 3.0. Teks tidak diubah.")}</div>
+    </div>`;
+  $("#bk").onclick = screenHome;
+  $("#cu").onclick = async () => {
+    $("#cum").textContent = "Memeriksa…";
+    const u = await checkUpdate(true);
+    if (!u) $("#cum").textContent = "Tidak bisa memeriksa (butuh internet).";
+    else if (newer(u.v, APP_VERSION)) { $("#cum").innerHTML = `Ada versi baru ${esc(u.v)}. <a href="#" id="dl">Unduh</a>`; $("#dl").onclick = e => { e.preventDefault(); openUrl(u.url); }; }
+    else $("#cum").textContent = "Sudah versi terbaru.";
+  };
+}
+
+/* ===== Layar: daftar surah ===== */
+async function screenHome() {
+  goBack = null;
+  if (!S.name) return screenWelcome(true);
+  const total = DATA.surahs.reduce((a,s) => a + surahStars(s.id), 0);
+  app.innerHTML = `
+    <div class="top"><button class="iconbtn" id="cfg">⚙</button><div class="grow"><h2>Halo, ${esc(S.name)}!</h2><div class="muted">Juz 30 · ${DATA.surahs.length} surah</div></div><div class="pill">⭐ ${total}</div></div>
+    <div id="updbox"></div>
+    ${DATA.surahs.map(s => `<button class="surah" data-n="${s.id}"><div class="no">${s.id}</div><div class="nm">${esc(s.latin)}<small>${s.verses.length} ayat</small></div><div class="ar">${esc(s.ar)}</div><div>⭐ ${surahStars(s.id)}</div></button>`).join("")}
+    <button class="btn sec" id="ab">Tentang & kredit · v${esc(APP_VERSION)}</button>`;
+  $("#cfg").onclick = () => screenWelcome(false);
+  $("#ab").onclick = screenAbout;
+  app.onclick = e => { const b = e.target.closest(".surah"); if (b) screenLevels(+b.dataset.n); };
+  const u = await checkUpdate(false);
+  if (u && newer(u.v, APP_VERSION) && $("#updbox")) {
+    $("#updbox").innerHTML = `<div class="upd">🔔 Ada versi baru ${esc(u.v)}<button id="udl">Unduh</button></div>`;
+    $("#udl").onclick = () => openUrl(u.url);
+  }
+}
+
+/* ===== Layar: level ===== */
+function screenLevels(n) {
+  app.onclick = null; goBack = screenHome;
+  const s = DATA.surahs.find(x => x.id === n), levels = makeLevels(s.vs);
+  const draw = () => {
+    app.innerHTML = `
+      <div class="top"><button class="iconbtn" id="bk">←</button><div class="grow"><h2>${n}. ${esc(s.latin)}</h2><div class="muted">${s.verses.length} ayat · ${levels.length} level</div></div></div>
+      <div class="card">
+        <div class="seg" id="mode"><button data-m="1" class="${S.mode===1?"on":""}">Level 1<br><small>ada bayangan</small></button><button data-m="2" class="${S.mode===2?"on":""}">Level 2<br><small>tanpa bayangan</small></button></div>
+        <div class="grid" id="lv">${levels.map((L,i) => { const ok = unlocked(n,i), st = getP(n,i)[S.mode]||0, isNew = ok && !(getP(n,i)[1]||getP(n,i)[2]);
+          return `<button class="lvl ${ok?"open":""} ${isNew?"new":""}" data-i="${i}" ${ok?"":"disabled"}>${ok?i+1:"🔒"}${ok ? (isNew ? "<span class='stars' style='color:#fff'>BARU</span>" : starsHtml(st)) : ""}</button>`; }).join("")}</div>
+        <p class="muted" style="margin:12px 0 0">Dapat 1 bintang untuk membuka level berikutnya.</p>
+      </div>`;
+    $("#bk").onclick = screenHome;
+    $("#mode").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = +b.dataset.m; save(); draw(); } };
+    $("#lv").onclick = e => { const b = e.target.closest(".lvl"); if (b && !b.disabled) startGame(n, +b.dataset.i, levels); };
+  };
+  draw();
+}
+
+/* ===== Game ===== */
+function startGame(n, li, levels) {
+  app.onclick = null; goBack = () => screenLevels(n);
+  const s = DATA.surahs.find(x => x.id === n), verses = levels[li];
+  const flat = verses.flatMap(v => v.words.filter(w => !w.deco).map(w => w.t));
+  const total = flat.length;
+  const G = { pos:0, hearts:MAX_HEARTS, hints:MAX_HINTS, mistakes:0, combo:0, score:0, mode:S.mode, hintOn:false, opts:[], done:false };
+
+  function pageHtml() {
+    let h = (li === 0 && DATA.bsm) ? `<div class="bsm">${esc(DATA.bsm)}</div>` : "";
+    let idx = 0;
+    for (const v of verses) {
+      for (const w of v.words) {
+        if (w.deco) { h += `<span class="deco">${esc(w.t)}</span> `; continue; }
+        let c;
+        if (idx < G.pos) c = "w";
+        else if (idx === G.pos) c = "w cur " + (G.mode === 2 ? "blank" : "ghost");
+        else c = "w " + (G.mode === 1 ? "ghost" : "blank");
+        if (idx === G.pos - 1) c += " pop";
+        h += `<span class="${c}">${esc(w.t)}</span> `; idx++;
+      }
+      h += `<span class="vend">${arDigits(v.n)}</span> `;
+    }
+    return h;
+  }
+  function draw(scroll) {
+    app.innerHTML = `
+      <div class="bars"><button class="iconbtn" id="x">✕</button><div class="hearts">${"❤️".repeat(G.hearts)+"🤍".repeat(MAX_HEARTS-G.hearts)}</div><div class="prog"><div style="width:${G.pos/total*100}%"></div></div><div class="pill">⭐ ${G.score}</div></div>
+      <div class="gamepad"><div class="title">سورة ${esc(s.ar)}</div><div class="page" dir="rtl">${pageHtml()}</div></div>
+      <div class="tray"><div class="hd"><span>Ketuk kata berikutnya</span><button class="hint" id="hint" ${G.hints<=0||G.hintOn||G.done?"disabled":""}>💡 ${G.hints}</button></div>
+        <div class="opts">${G.opts.map((o,i) => `<button class="opt ${o.bad?"bad":""} ${G.hintOn&&o.ok?"hintOn":""}" data-i="${i}" ${o.bad?"disabled":""}>${esc(o.w)}</button>`).join("")}</div></div>`;
+    $("#x").onclick = () => screenLevels(n);
+    $("#hint").onclick = () => { if (G.hints>0 && !G.hintOn && !G.done) { G.hints--; G.hintOn = true; draw(false); } };
+    app.querySelector(".opts").onclick = e => { const b = e.target.closest(".opt"); if (b) pick(+b.dataset.i); };
+    const cur = app.querySelector(".w.cur"); if (cur && scroll !== false) cur.scrollIntoView({ block:"center", behavior:"smooth" });
+  }
+  function makeOpts() {
+    const target = flat[G.pos];
+    G.opts = shuffle([{ w:target, ok:true }, ...distractors(target, s.pool, OPTIONS-1).map(w => ({ w }))]);
+    G.hintOn = false;
+  }
+  const toast = t => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1000); };
+  const modal = html => { const m = document.createElement("div"); m.className = "modal"; m.innerHTML = `<div class="card">${html}</div>`; document.body.appendChild(m); return m; };
+
+  function pick(i) {
+    if (G.done) return;
+    const o = G.opts[i];
+    if (o.ok) {
+      G.pos++; G.combo++; G.score += 10 + (G.combo >= 3 ? 5 : 0);
+      if (G.combo >= 5 && G.combo % 5 === 0) toast(`Combo x${G.combo}! 🔥`);
+      if (G.pos >= total) { G.done = true; draw(false); setTimeout(win, 350); return; }
+      makeOpts(); draw();
+    } else {
+      G.hearts--; G.mistakes++; G.combo = 0; o.bad = true;
+      try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+      draw(false);
+      if (G.hearts <= 0) { G.done = true; setTimeout(lose, 400); }
+    }
+  }
+  function win() {
+    const st = G.mistakes <= 1 ? 3 : G.mistakes <= 3 ? 2 : 1;
+    setStars(n, li, G.mode, st);
+    const hasNext = li + 1 < levels.length;
+    const m = modal(`${botHtml()}<h2>Hebat, ${esc(S.name)}!</h2><div class="big">${"★".repeat(st)}<span style="color:#d9dfe9">${"★".repeat(3-st)}</span></div>
+      <p class="muted">Salah: ${G.mistakes} · Skor: ${G.score}</p>
+      <div class="row" style="flex-wrap:nowrap"><button class="btn" id="nx">${hasNext?"Lanjut ›":"Selesai"}</button><button class="btn sec" id="rp">Ulangi</button></div>`);
+    m.querySelector("#nx").onclick = () => { m.remove(); hasNext ? startGame(n, li+1, levels) : screenLevels(n); };
+    m.querySelector("#rp").onclick = () => { m.remove(); startGame(n, li, levels); };
+  }
+  function lose() {
+    const m = modal(`<div style="font-size:48px">💔</div><h2>Nyawa habis</h2><p class="muted">Tenang, coba lagi ya. Ulang dari awal level.</p>
+      <div class="row" style="flex-wrap:nowrap"><button class="btn" id="rp">Ulangi</button><button class="btn sec" id="bk2">Keluar</button></div>`);
+    m.querySelector("#rp").onclick = () => { m.remove(); startGame(n, li, levels); };
+    m.querySelector("#bk2").onclick = () => { m.remove(); screenLevels(n); };
+  }
+  makeOpts(); draw();
+}
+
+/* ===== Mulai ===== */
+loadAll().then(() => { S.name ? screenHome() : screenWelcome(true); })
+  .catch(e => { app.innerHTML = `<div class="logo">Al Qur'an Play</div><div class="err">Data tidak termuat: ${esc(e.message || e)}</div>`; });
+</script>
+</body>
+</html>
